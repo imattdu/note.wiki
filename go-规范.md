@@ -16,3 +16,46 @@ func main() {
 }
 
 ```
+
+
+
+
+```go
+
+package main
+
+import "fmt"
+
+type A struct {
+	M1 map[int]string
+}
+
+// 错误方式
+func (m A) test() map[int]string {
+	return m.M1
+}
+
+// 正确方式
+// 切片 map都可能被用户修改
+func (m A) test1() map[int]string {
+	res := make(map[int]string, len(m.M1))
+	for k, v := range m.M1 {
+		res[k] = v
+	}
+	return res
+}
+
+func main() {
+	var a A = A{
+		M1: map[int]string{
+			1: "aaa",
+		},
+	}
+	tempMap := a.test()
+	tempMap[1] = "mmm"
+	// mmmm
+	fmt.Print(a.M1[1])
+
+}
+
+```
