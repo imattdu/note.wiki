@@ -59,3 +59,50 @@ func main() {
 }
 
 ```
+
+
+
+
+
+
+
+
+
+
+### 变量声明
+
+```go
+i := 0
+str := "aabbcc"
+```
+
+
+
+**例外**
+
+```go
+var s1 []int
+```
+
+### nil 
+
+#### nil 可表示空切片
+
+```go
+func test() []int {
+  return nil
+}
+```
+
+#### 判断是否为空 len(s1) 不可以为 s1 == nil
+
+
+
+#### 不需要make在初始化
+
+```go
+var s1 []int
+s1 = append(s1, 1)
+```
+
+
