@@ -16,6 +16,9 @@ http://vscode.cdn.azure.cn
 https://blog.csdn.net/qq_32452623/article/details/121790563
 
 
+新建的时候：不要勾选cmake
+
+
 clion
 https://zhuanlan.zhihu.com/p/277990960
 
